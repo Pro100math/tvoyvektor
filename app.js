@@ -195,6 +195,20 @@ function createCardHTML(item, userScore) {
   const chance = getChanceStatus(item, userScore);
   const isSaved = savedIds.includes(item.id);
   const unit = item.grade === 9 ? "балла" : "баллов";
+    const diff = item.grade === 11
+    ? Math.max(1, Math.round(item.passBudget - userScore))
+    : Math.max(0.1, (item.passBudget - userScore)).toFixed(1);
+
+  let antiStressTip = '';
+  if (chance.cls === 'chance-low') {
+    antiStressTip = `<div class="lifehack-box" style="margin-top: 10px; font-size: 12.5px;">
+      <strong>💡 Антистресс-совет:</strong> не хватает ~${diff} ${unit}? 
+      ${item.grade === 11 
+        ? 'Можно поступить сюда <strong>по целевому договору</strong> (один устный экзамен без ЦЭ/ЦТ) или выбрать родственную специальность в <strong>колледже (ССО)</strong> по аттестату!' 
+        : 'Рассмотри <strong>целевое направление</strong> от предприятия или поступление на смежную специальность <strong>ПТО</strong> без конкурса!'}
+    </div>`;
+  }
+
 
   // Расчет процента заполнения шкалы вероятности
   let pct = 50;
@@ -231,6 +245,7 @@ function createCardHTML(item, userScore) {
             <div class="chance-fill" style="width: ${pct}%; background: ${barColor};"></div>
           </div>
         </div>
+        ${antiStressTip}
         <div class="meta-list">
           <div class="meta-item"><span>Проходной (бюджет):</span><span>от ${item.passBudget} ${unit}</span></div>
           <div class="meta-item"><span>Проходной (платное):</span><span>от ${item.passPaid} ${unit}</span></div>
