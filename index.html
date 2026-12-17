@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WFX33XHW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТвойВектор.BY — Навигатор профессий, колледжей и вузов Беларуси</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">🚀</div>
+        <div>
+          <span class="brand-name">ТвойВектор.BY</span>
+          <span class="brand-sub">«100 идей для Беларуси»</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <button class="pill-btn active" onclick="switchTab('catalog', this)">🧭 Навигатор</button>
+        <button class="pill-btn" onclick="switchTab('aiChat', this)">💬 ИИ-Чат</button>
+        <button class="pill-btn" onclick="switchTab('compare', this)">⚖️ 9 vs 11 класс</button>
+        <button class="pill-btn" onclick="switchTab('tracker', this)">📅 Трекер 2027</button>
+        <button class="pill-btn" onclick="switchTab('quiz', this)">🤖 ИИ-Тест</button>
+        <button class="pill-btn" onclick="switchTab('lifehacks', this)">💡 Льготы РБ</button>
+        <button class="pill-btn pill-saved" onclick="switchTab('saved', this)">⭐ План <span class="count-pill" id="savedCount">0</span></button>
+<button class="pill-btn" onclick="switchTab('alphabet', this)">🔤 Алфавит специальностей</button>
+<button class="pill-btn" onclick="switchTab('guide2027', this)">🎓 Гид 2027: Целевое и Олимпиады</button>
+      </nav>
+    </div>
+  </header>
+  <div class="floating-bg" id="floatingBg"></div>
+  <div class="ticker-wrap">
+    <div class="ticker-move">
+      🚀 IT и Искусственный интеллект • 🩺 Лечебное дело и биоинженерия • ⚙️ Робототехника и мехатроника • 🏗️ Архитектура и строительство • ⚖️ Право, МВД и МЧС • 🌾 Агродроны и ветмедицина • 🎨 Веб-дизайн и медиа • &nbsp;&nbsp;&nbsp;&nbsp;
+      🚀 IT и Искусственный интеллект • 🩺 Лечебное дело и биоинженерия • ⚙️ Робототехника и мехатроника • 🏗️ Архитектура и строительство • ⚖️ Право, МВД и МЧС • 🌾 Агродроны и ветмедицина • 🎨 Веб-дизайн и медиа •
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="catalog" class="section active">
+      <div class="bento-hero">
+        <div class="bento-main">
+          <span class="chip-accent">✨ Все профессии, колледжи, техникумы и вузы Беларуси 2027</span>
+          <h1>Найди свою профессию и рассчитай шансы на бюджет за 1 минуту</h1>
+          <p>Полный гид по всем 12 отраслям экономики и 6 регионам Беларуси: от рабочих специальностей в колледжах до топовых факультетов вузов.</p>
+          <div class="hero-search">
+            <input type="text" id="searchInput" placeholder="🔍 Введи профессию, предмет или вуз..." oninput="renderCards()">
+          </div>
+        </div>
+               <div class="hero-radar">
+          <div>
+            <div style="font-size: 12px; font-weight: 800; color: #34d399; margin-bottom: 10px;">
+              <span class="pulse-dot"></span>БАЗА ВСТУПИТЕЛЬНОЙ КАМПАНИИ РБ
+            </div>
+            <div style="font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 8px;">
+              52+ направления <span style="color: #22d3ee;">в 6 областях</span>
+            </div>
+            <p style="font-size: 13px; color: #94a3b8; margin-bottom: 16px;">
+              Колледжи, техникумы и вузы Беларуси с расчетом целевого набора и льгот профильных классов.
+            </p>
+          </div>
+          <button class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 14px;" onclick="switchTab('quiz', document.querySelectorAll('.pill-btn')[4])">
+            ✨ Подобрать профессию за 30 сек →
+          </button>
+        </div>
+
+      <div class="calc-dock">
+        <div class="calc-top">
+          <div class="grade-toggle">
+            <button class="grade-btn active" id="btnClass9" onclick="setGrade(9)">🎓 После 9 класса</button>
+            <button class="grade-btn" id="btnClass11" onclick="setGrade(11)">🏛️ После 11 класса</button>
+          </div>
+          <div class="score-pill">
+            <span id="scoreModeText">Средний балл аттестата:</span>
+            <strong id="totalScoreDisplay">7.8</strong>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="slider-box">
+            <div class="slider-head"><span>Балл аттестата</span><span class="val-badge" id="valAttestat">7.8</span></div>
+            <input type="range" id="rangeAttestat" min="4.0" max="10.0" step="0.1" value="7.8" oninput="updateCalculator()">
+          </div>
+          <div class="slider-box" id="ce1Group" style="display: none;">
+            <div class="slider-head"><span>ЦЭ / ЦТ (Предмет 1)</span><span class="val-badge" id="valCe1">65</span></div>
+            <input type="range" id="rangeCe1" min="15" max="100" step="1" value="65" oninput="updateCalculator()">
+          </div>
+          <div class="slider-box" id="ce2Group" style="display: none;">
+            <div class="slider-head"><span>ЦЭ / ЦТ (Предмет 2)</span><span class="val-badge" id="valCe2">65</span></div>
+            <input type="range" id="rangeCe2" min="15" max="100" step="1" value="65" oninput="updateCalculator()">
+          </div>
+          <div class="select-box">
+            <label>Отрасль / Сфера (все 12 в РБ)</label>
+            <select id="filterCategory" onchange="renderCards()">
+              <option value="all">Все 12 отраслей Беларуси</option>
+              <option value="IT и цифра">💻 IT, кибербезопасность и цифра</option>
+              <option value="Медицина">🩺 Медицина, фармация и биотех</option>
+              <option value="Инженерия">⚙️ Инженерия и робототехника</option>
+              <option value="Строительство и транспорт">🏗️ Строительство, архитектура и транспорт</option>
+              <option value="Педагогика">📚 Педагогика и психология</option>
+              <option value="Экономика и право">📊 Экономика, финансы и логистика</option>
+              <option value="Право и безопасность">⚖️ Право, госуправление, МВД и МЧС</option>
+              <option value="Дизайн и медиа">🎨 Дизайн, медиа и искусство</option>
+              <option value="Агро и ветеринария">🌾 АПК, лесное хозяйство и ветеринария</option>
+              <option value="Сервис и туризм">🏨 Туризм, кулинария и торговля</option>
+              <option value="Языки и дипломатия">🌍 Лингвистика и международные отношения</option>
+              <option value="Энергетика и экология">⚡ Энергетика, экология и химпром</option>
+            </select>
+          </div>
+          <div class="select-box" style="display: none;">
+            <label>Профильный предмет</label>
+           <select id="filterSubject" onchange="renderCards()">
+  <option value="all">Все комбинации предметов (ЦЭ + ЦТ)</option>
+  <option value="Математика + Физика">📐 Математика + Физика (IT, инженерия, энергетика)</option>
+  <option value="Химия + Биология">🧬 Химия + Биология (Медицина, биотех, ветеринария)</option>
+  <option value="Математика + Иностранный">🌍 Математика + Иностранный язык (Логистика, ВЭД)</option>
+  <option value="Обществоведение">⚖️ Обществоведение + История/Иностр. (Право, МВД)</option>
+  <option value="История Беларуси">🏛️ История Беларуси + Иностр./Творчество (Языки, медиа)</option>
+  <option value="Химия + Математика">🧪 Химия + Математика (Химтехнологии, пищепром)</option>
+  <option value="Творческий">🎨 Творческий экзамен (Архитектура, дизайн, журналистика)</option>
+</select>
+          </div>
+          <div class="select-box">
+            <label>Регион обучения</label>
+            <select id="filterCity" onchange="renderCards()">
+              <option value="all">🇧🇾 Вся Беларусь (все области)</option>
+              <option value="Минск">г. Минск и Минская обл.</option>
+              <option value="Гомель">Гомельская область</option>
+              <option value="Брест">Брестская область</option>
+              <option value="Гродно">Гродненская область</option>
+              <option value="Витебск">Витебская область</option>
+              <option value="Могилев">Могилевская область</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+          <strong style="font-size: 13px; color: var(--primary);">✨ Мои льготы (РБ):</strong>
+          <label style="font-size: 13px; font-weight: 600; cursor: pointer;"><input type="checkbox" id="chkTarget" onchange="renderCards()"> 🎯 Целевое направление</label>
+          <label style="font-size: 13px; font-weight: 600; cursor: pointer;"><input type="checkbox" id="chkProfile" onchange="renderCards()"> 🏫 Профильный класс (пед/инж/агро)</label>
+          <label style="font-size: 13px; font-weight: 600; cursor: pointer;"><input type="checkbox" id="chkTechno" onchange="renderCards()"> 🚀 Технопарк / Олимпиада</label>
+        </div>
+      </div>
+      <div class="cat-ribbon" id="catRibbon">
+        <button class="cat-chip active" onclick="quickCat('all', this)">🔥 Все сферы</button>
+        <button class="cat-chip" onclick="quickCat('IT и цифра', this)">💻 IT и цифра</button>
+        <button class="cat-chip" onclick="quickCat('Медицина', this)">🩺 Медицина</button>
+        <button class="cat-chip" onclick="quickCat('Инженерия', this)">⚙️ Инженерия</button>
+        <button class="cat-chip" onclick="quickCat('Строительство и транспорт', this)">🏗️ Стройка и транспорт</button>
+        <button class="cat-chip" onclick="quickCat('Педагогика', this)">📚 Педагогика</button>
+        <button class="cat-chip" onclick="quickCat('Экономика и право', this)">📊 Экономика</button>
+        <button class="cat-chip" onclick="quickCat('Право и безопасность', this)">⚖️ Право и МЧС</button>
+        <button class="cat-chip" onclick="quickCat('Дизайн и медиа', this)">🎨 Дизайн и медиа</button>
+        <button class="cat-chip" onclick="quickCat('Агро и ветеринария', this)">🌾 Агро и ветмедицина</button>
+        <button class="cat-chip" onclick="quickCat('Сервис и туризм', this)">🏨 Сервис и туризм</button>
+        <button class="cat-chip" onclick="quickCat('Языки и дипломатия', this)">🌍 Языки</button>
+        <button class="cat-chip" onclick="quickCat('Энергетика и экология', this)">⚡ Энергетика</button>
+      </div>
+
+      <div class="cards-grid" id="cardsContainer"></div>
+    </section>
+    <section id="aiChat" class="section">
+      <div class="quiz-box" style="max-width: 820px;">
+        <div class="section-head" style="margin-bottom: 16px;">
+          <h2>💬 Умный ИИ-Навигатор абитуриента Беларуси</h2>
+          <p>Напиши свои любимые предметы, город или мечту — я подберу маршрут поступления</p>
+        </div>
+        <div id="chatMessages" style="background: var(--bg); border-radius: 16px; padding: 18px; height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; border: 1px solid var(--border);">
+          <div style="background: white; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); max-width: 85%;">
+            <strong>🤖 ИИ-Навигатор:</strong> Привет! Я знаю все профессии, колледжи, техникумы и вузы Беларуси. Напиши, что тебе нравится (например: <em>«математика и компьютеры в Могилеве»</em> или <em>«медицина после 9 класса»</em>), или выбери быстрый вопрос ниже!
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+          <button class="btn btn-outline" style="flex: none; font-size: 12px;" onclick="sendQuickPrompt('Куда пойти в IT после 9 класса?')">💻 IT после 9 класса</button>
+          <button class="btn btn-outline" style="flex: none; font-size: 12px;" onclick="sendQuickPrompt('Хочу в медицину, какие есть варианты?')">🩺 Медицина в РБ</button>
+          <button class="btn btn-outline" style="flex: none; font-size: 12px;" onclick="sendQuickPrompt('Что есть в Могилеве и области?')">📍 Могилев и область</button>
+          <button class="btn btn-outline" style="flex: none; font-size: 12px;" onclick="sendQuickPrompt('Как поступить без экзаменов по льготам?')">🎯 Поступление без экзаменов</button>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <input type="text" id="chatInput" placeholder="Задай вопрос ИИ-навигатору..." style="flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px;" onkeypress="if(event.key==='Enter') handleChatSend()">
+          <button class="btn btn-primary" style="flex: none; padding: 12px 22px;" onclick="handleChatSend()">Отправить</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="section-head">
+        <h2>⚖️ Куда выгоднее пойти: после 9 или 11 класса?</h2>
+        <p>Наглядное сравнение двух образовательных стратегий в Беларуси</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-badge">Маршрут А: 9 класс → Колледж/Техникум → Вуз</div>
+          <h3>Быстрый старт в профессии без стресса ЦЭ</h3>
+          <ul class="compare-list">
+            <li>✅ <strong>Поступление без экзаменов:</strong> зачисление по среднему баллу свидетельства за 9 класс.</li>
+            <li>✅ <strong>Ранний диплом и стаж:</strong> уже в 18–19 лет есть профессия, стипендия и опыт.</li>
+            <li>✅ <strong>Сокращенный вуз:</strong> после колледжа в профильный вуз на 3 года вместо 4 по внутренним экзаменам.</li>
+          </ul>
+        </div>
+        <div class="compare-card compare-highlight">
+          <div class="compare-badge badge-purple">Маршрут Б: 10–11 класс → Вуз</div>
+          <h3>Академическая база и прямой выход на высшее образование</h3>
+          <ul class="compare-list">
+            <li>✅ <strong>Экономия времени:</strong> 4 года в вузе вместо 6–7 лет суммарно через колледж.</li>
+            <li>✅ <strong>Льготы профильных классов:</strong> пед-, инж- и агроклассы поступают по собеседованию без экзаменов.</li>
+            <li>✅ <strong>Целевой набор:</strong> отдельный конкурс по одному внутреннему экзамену с гарантированным распределением.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracker" class="section">
+      <div class="quiz-box" style="max-width: 820px;">
+        <div class="section-head" style="margin-bottom: 18px;">
+          <h2>📅 Интерактивный трекер абитуриента РБ 2027</h2>
+          <p>Отмечай выполненные шаги поступления — твой прогресс сохраняется автоматически</p>
+        </div>
+        <div id="trackerContainer"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="section">
+      <div class="quiz-box" id="quizContainer"></div>
+    </section>
+
+    <section id="lifehacks" class="section">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>🎯 Целевое направление</h3>
+          <p>Отдельный конкурс раньше основного этапа: сдается только <strong>один внутренний экзамен</strong> в вузе вместо трех сертификатов ЦЭ/ЦТ.</p>
+        </div>
+        <div class="info-card">
+          <h3>🏫 Профильные классы</h3>
+          <p>Выпускники пед-, инж- и агроклассов поступают <strong>по собеседованию без экзаменов</strong> (при оценках от 8 по профилю и от 7 по остальным).</p>
+        </div>
+        <div class="info-card">
+          <h3>🚀 Детский технопарк</h3>
+          <p>Выпускники Национального детского технопарка с рекомендацией зачисляются на технические специальности <strong>без вступительных испытаний</strong>.</p>
+        </div>
+      </div>
+    </section>
+    <section id="saved" class="section">
+      <div class="saved-header">
+        <h2>⭐ Мой персональный маршрут поступления</h2>
+        <button class="btn btn-primary" style="max-width: 220px;" onclick="window.print()">🖨️ Распечатать PDF-план</button>
+      </div>
+      <div class="cards-grid" id="savedContainer"></div>
+    </section>
+  </main>
+    <!-- ВОТ СЮДА ВСТАВЛЯЕМ ОБА НОВЫХ БЛОКА -->
+    <section id="alphabet" class="section">
+      <div class="section-head">
+        <h2>🔤 Алфавитный каталог специальностей Беларуси (ОКРБ 011-2022)</h2>
+        <p>Нажми на букву алфавита или введи название, чтобы узнать суть специальности, чем занимается специалист, где учиться в РБ и где работать</p>
+      </div>
+
+      <div class="calc-dock" style="margin-bottom: 24px;">
+        <div class="hero-search" style="margin-bottom: 16px;">
+          <input type="text" id="alphaSearchInput" placeholder="🔍 Поиск по специальности, вузу, колледжу или месту работы..." oninput="renderAlphabet()">
+        </div>
+        <div id="alphaLettersBar" style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;"></div>
+      </div>
+
+      <div id="alphabetContainer" class="cards-grid"></div>
+    </section>
+
+    <section id="guide2027" class="section">
+      <div class="section-head">
+        <h2>🎓 Навигатор поступления в Беларуси (актуально на 2026/2027 уч. год)</h2>
+        <p>Достоверные правила целевого набора, календарь олимпиад, Дни открытых дверей и маршруты при невысоких баллах</p>
+      </div>
+      <div id="guide2027Container" style="display: flex; flex-direction: column; gap: 24px;"></div>
+    </section>
+
+    <!-- А СРАЗУ ПОД НИМИ ОСТАЕТСЯ ВАША СТРОКА: -->
+    <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
