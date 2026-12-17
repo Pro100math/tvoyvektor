@@ -4,7 +4,7 @@ exports.handler = async function (event) {
   }
 
   try {
-    const { prompt, system } = JSON.parse(event.body || "{}");
+    const { prompt, system, history } = JSON.parse(event.body || "{}");
     const apiKey = process.env.OPENROUTER_API_KEY;
 
     if (!apiKey) {
@@ -16,14 +16,26 @@ exports.handler = async function (event) {
     }
 
     const endpoint = "https://openrouter." + "ai/api/v1/chat/completions";
-    const systemText = system || "Ты — дружелюбный, живой ИИ-профориентолог «ТвойВектор.BY» в Республике Беларусь. Отвечай на русском языке естественно и по делу (4-5 предложений), рекомендуя реальные специальности, вузы и колледжи Беларуси.";
+    const systemText = system || `Ты — эксперт-профориентолог «ТвойВектор.BY» в Республике Беларусь.
+Строгие правила:
+1. Пиши ТОЛЬКО на грамотном русском языке без иностранных слов и опечаток. Используй только реальные термины РБ: ЦЭ (централизованный экзамен), ЦТ (централизованное тестирование), ССО, ПТО, ОКРБ 011-2022.
+2. Не путай аббревиатуры вузов Беларуси:
+   - ГГУ им. Франциска Скорины — это Гомель (не Гродно!).
+   - ГрГУ им. Янки Купалы — это Гродно.
+   - В Гомеле 5 государственных вузов: ГГУ им. Ф. Скорины, ГГТУ им. П.О. Сухого, БелГУТ, ГомГМУ, БТЭУ ПК (плюс филиал УГЗ МЧС).
+   - В Минске: БГУ, БГУИР, БНТУ, БГМУ, БГЭУ, БГПУ им. М. Танка, БГТУ, МГЛУ и др.
+3. Отвечай живо, дружелюбно и конкретно (4–6 предложений), опираясь на контекст предыдущих сообщений диалога.`;
 
-    // Список актуальных бесплатных моделей OpenRouter (начиная с авто-роутера свободных моделей)
+    const messagesPayload = [{ role: "system", content: systemText }];
+    if (Array.isArray(history) && history.length > 0) {
+      messagesPayload.push(...history.slice(-6));
+    }
+    messagesPayload.push({ role: "user", content: prompt });
+
     const freeModels = [
-      "openrouter/free",
       "google/gemma-3-27b-it:free",
       "meta-llama/llama-3.3-70b-instruct:free",
-      "qwen/qwen-2.5-72b-instruct:free"
+      "openrouter/free"
     ];
 
     let reply = "";
@@ -41,10 +53,8 @@ exports.handler = async function (event) {
           },
           body: JSON.stringify({
             model: modelName,
-            messages: [
-              { role: "system", content: systemText },
-              { role: "user", content: prompt }
-            ]
+            messages: messagesPayload,
+            temperature: 0.4
           })
         });
 
