@@ -422,6 +422,7 @@ function sendQuickPrompt(text) {
   handleChatSend();
 }
 
+let aiChatHistory = [];
 async function handleChatSend() {
   const input = document.getElementById('chatInput');
   const box = document.getElementById('chatMessages');
@@ -444,16 +445,20 @@ async function handleChatSend() {
   box.scrollTop = box.scrollHeight;
 
   let reply = "";
+  let rawReply = "";
   try {
     const res = await fetch("/.netlify/functions/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: text })
+      body: JSON.stringify({ prompt: text, history: aiChatHistory })
     });
     if (res.ok) {
       const data = await res.json();
       if (data.reply) {
-        reply = data.reply
+        rawReply = data.reply;
+        aiChatHistory.push({ role: "user", content: text });
+        aiChatHistory.push({ role: "assistant", content: rawReply });
+        reply = rawReply
           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
           .replace(/\*(.*?)\*/g, '<em>$1</em>')
           .replace(/\n/g, '<br>');
@@ -462,7 +467,7 @@ async function handleChatSend() {
   } catch (e) {}
 
   if (!reply) {
-    reply = "Для ответа живой нейросети откройте сайт по ссылке на Netlify (после загрузки папки проекта вместе с netlify/functions).";
+    reply = "Не удалось соединиться с нейросетью. Попробуй отправить вопрос ещё раз через 3 секунды.";
   }
 
   const loadEl = document.getElementById(loadingId);
@@ -472,7 +477,6 @@ async function handleChatSend() {
   }
   box.scrollTop = box.scrollHeight;
 }
-
 updateSavedBadge();
 setGrade(9);
 (function initFloatingIcons() {
